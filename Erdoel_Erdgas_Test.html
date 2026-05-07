@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Test: Erdöl & Erdgas – Klasse 10</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{
+  --ink:#12151a;--ink2:#3d4452;--ink3:#7a8499;
+  --paper:#eef0f5;--card:#ffffff;--card2:#f4f5f8;
+  --green:#1a7a4a;--green-l:#e4f4ec;
+  --red:#b5202a;--red-l:#fae8e9;
+  --blue:#1745a0;--blue-l:#e5ecfa;
+  --gold:#8a6000;--gold-l:#fdf5e0;
+  --border:rgba(0,0,0,.07);
+  --sh:0 2px 14px rgba(0,0,0,.06),0 1px 4px rgba(0,0,0,.04);
+  --r:14px;--r2:10px;
+}
+html,body{min-height:100%;background:var(--paper);font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;color:var(--ink);overflow-x:hidden;}
+
+#cover{position:fixed;inset:0;background:#12151a;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;padding:32px;text-align:center;}
+#cover.hide{display:none;}
+.cv-school{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#5a6278;margin-bottom:28px;}
+.cv-title{font-size:26px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:8px;}
+.cv-sub{font-size:14px;color:#7a8499;margin-bottom:32px;line-height:1.6;}
+.cv-meta{display:flex;flex-direction:column;gap:10px;width:100%;max-width:320px;margin-bottom:32px;}
+.cv-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2a2f3d;padding-bottom:10px;}
+.cv-label{font-size:11px;color:#5a6278;letter-spacing:1px;text-transform:uppercase;}
+.cv-val{font-size:14px;color:#c8d0e0;}
+.cv-rules{font-size:12px;color:#404758;line-height:1.8;margin-bottom:32px;max-width:320px;text-align:left;}
+.cv-btn{padding:14px 40px;background:#1745a0;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;}
+
+#app{display:flex;flex-direction:column;min-height:100vh;max-width:660px;margin:0 auto;opacity:0;transition:opacity .4s;}
+
+.topbar{background:var(--card);border-bottom:1px solid var(--border);padding:11px 16px;display:flex;align-items:center;gap:11px;position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(0,0,0,.05);}
+.ti{width:36px;height:36px;background:#12151a;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.tn{font-size:14px;font-weight:800;color:var(--ink);}
+.tc{font-size:10px;color:var(--ink3);margin-top:1px;}
+.tr{margin-left:auto;display:flex;align-items:center;gap:8px;}
+.tp{font-size:13px;font-weight:700;color:var(--blue);}
+.rsvg{transform:rotate(-90deg);}
+.rbg{fill:none;stroke:#e8eaf0;stroke-width:3;}
+.rfg{fill:none;stroke:#1745a0;stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .6s ease;}
+
+.tw{padding:10px 16px 0;overflow-x:auto;scrollbar-width:none;}
+.tw::-webkit-scrollbar{display:none;}
+.tabs{display:flex;gap:5px;width:max-content;}
+.tab{padding:6px 13px;border-radius:30px;border:1.5px solid #dde0e8;font-size:11px;font-weight:700;cursor:pointer;transition:all .18s;background:var(--card);color:var(--ink3);white-space:nowrap;}
+.tab.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+.srow{display:flex;gap:8px;padding:10px 16px 0;}
+.sc{flex:1;background:var(--card);border-radius:10px;padding:9px 10px;text-align:center;border:1px solid var(--border);}
+.sn{font-size:19px;font-weight:700;line-height:1;}
+.sl2{font-size:9px;font-weight:700;margin-top:2px;text-transform:uppercase;letter-spacing:.6px;}
+.sok .sn,.sok .sl2{color:var(--green);}
+.sno .sn,.sno .sl2{color:var(--red);}
+.stt .sn{color:var(--ink2);}.stt .sl2{color:var(--ink3);}
+
+main{padding:10px 16px 60px;}
+.stitle{font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;margin-top:2px;}
+
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:12px;border:1px solid var(--border);overflow:hidden;}
+.ch{padding:14px 16px 0;}
+.cb{padding:0 16px 16px;}
+.qmeta{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;}
+.qnum{font-size:10px;font-weight:700;color:var(--ink3);letter-spacing:.5px;}
+.qbadge{font-size:9px;font-weight:700;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;}
+.bs{background:var(--blue-l);color:var(--blue);}
+.bm{background:var(--gold-l);color:var(--gold);}
+.bd{background:var(--green-l);color:var(--green);}
+.bl{background:#f0e8fa;color:#6020a0;}
+.dbadge{font-size:9px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:auto;}
+.dok{background:var(--green-l);color:var(--green);}
+.dno{background:var(--red-l);color:var(--red);}
+.qtext{font-size:15px;font-weight:500;line-height:1.6;color:var(--ink);margin-bottom:12px;}
+.qhint{font-size:10px;color:var(--ink3);margin-bottom:10px;font-style:italic;}
+
+.opts{display:flex;flex-direction:column;gap:7px;}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border-radius:var(--r2);border:1.5px solid #dde0e8;background:var(--card2);cursor:pointer;font-size:14px;text-align:left;transition:all .15s;color:var(--ink2);width:100%;line-height:1.5;}
+.opt:hover:not(:disabled){border-color:var(--blue);background:var(--blue-l);}
+.opt.sel{border-color:var(--blue);background:var(--blue-l);color:var(--blue);}
+.opt.ok{border-color:var(--green);background:var(--green-l);color:var(--green);}
+.opt.no{border-color:var(--red);background:var(--red-l);color:var(--red);}
+.opt:disabled{cursor:default;}
+.oc{width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:2px;}
+.opt.ok .oc{background:var(--green);border-color:var(--green);color:#fff;}
+.opt.no .oc{background:var(--red);border-color:var(--red);color:#fff;}
+.opt.sel .oc{background:var(--blue);border-color:var(--blue);color:#fff;}
+
+.btnck{margin-top:12px;padding:12px;border-radius:var(--r2);border:none;background:var(--ink);color:#fff;font-size:14px;font-weight:700;cursor:pointer;width:100%;transition:all .18s;}
+.btnck:disabled{background:#c8cdd8;cursor:default;}
+.btnnx{margin-top:7px;padding:11px;border-radius:var(--r2);border:1.5px solid #d8dbe6;background:transparent;color:var(--ink2);font-size:13px;font-weight:700;cursor:pointer;width:100%;transition:all .18s;display:none;}
+.btnnx:hover{background:var(--card2);}
+
+.exp{display:none;margin-top:12px;border-radius:var(--r2);overflow:hidden;}
+.exph{padding:9px 13px;font-size:12px;font-weight:700;}
+.exp.ok .exph{background:var(--green);color:#fff;}
+.exp.no .exph{background:var(--red);color:#fff;}
+.expb{padding:11px 13px;font-size:13px;line-height:1.7;color:var(--ink2);}
+.exp.ok .expb{background:var(--green-l);}
+.exp.no .expb{background:var(--red-l);}
+.exp.show{display:block;animation:si .22s ease;}
+@keyframes si{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+.dplbl{font-size:10px;font-weight:700;color:var(--ink3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.6px;}
+.dpool{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;padding:8px;border-radius:var(--r2);border:1.5px dashed #ccc;background:var(--card2);margin-bottom:11px;transition:all .18s;}
+.dpool.ov{border-color:var(--blue);background:var(--blue-l);border-style:solid;}
+.dchip{padding:7px 12px;border-radius:30px;background:var(--card);border:1.5px solid #d8dbe6;font-size:13px;font-weight:600;cursor:grab;user-select:none;touch-action:none;transition:all .15s;line-height:1.3;}
+.dchip.dragging{opacity:.35;}
+.drows{display:flex;flex-direction:column;gap:8px;}
+.drow{display:flex;align-items:flex-start;gap:8px;}
+.drlbl{font-size:13px;font-weight:700;color:var(--ink);min-width:140px;padding-top:9px;flex-shrink:0;line-height:1.4;}
+.dtgt{flex:1;min-height:40px;padding:6px;border-radius:var(--r2);border:1.5px dashed #ccc;background:var(--card2);display:flex;flex-wrap:wrap;gap:5px;transition:all .18s;}
+.dtgt.ov{border-color:var(--blue);background:var(--blue-l);border-style:solid;}
+.dtgt.tok{border-color:var(--green);background:var(--green-l);border-style:solid;}
+.dtgt.tno{border-color:var(--red);background:var(--red-l);border-style:solid;}
+
+.gap-wrap{font-size:15px;line-height:2.4;color:var(--ink);}
+.gap{display:inline-block;border-bottom:2px solid var(--blue);min-width:90px;padding:0 4px;font-size:13px;font-weight:600;color:var(--blue);text-align:center;cursor:pointer;transition:all .15s;border-radius:3px 3px 0 0;vertical-align:baseline;}
+.gap:hover:not(.locked){background:var(--blue-l);}
+.gap.filled{color:var(--ink);border-bottom-color:var(--ink);}
+.gap.locked{cursor:default;}
+.gap.gok{color:var(--green);border-bottom-color:var(--green);background:var(--green-l);}
+.gap.gno{color:var(--red);border-bottom-color:var(--red);background:var(--red-l);}
+.gap-pool{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding:10px;background:var(--card2);border-radius:var(--r2);border:1px solid var(--border);}
+.gap-chip{padding:6px 12px;border-radius:30px;background:var(--card);border:1.5px solid #d8dbe6;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;}
+.gap-chip:hover:not(.used){border-color:var(--blue);background:var(--blue-l);color:var(--blue);}
+.gap-chip.used{opacity:.35;cursor:default;}
+.gap-chip.selected{border-color:var(--blue);background:var(--blue);color:#fff;}
+
+.finalW{text-align:center;padding:28px 16px 20px;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);margin:12px 0;border:1px solid var(--border);}
+.finalEmoji{font-size:52px;margin-bottom:14px;animation:pop .4s ease;}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.1)}to{transform:scale(1)}}
+.finalTitle{font-size:22px;font-weight:800;margin-bottom:6px;}
+.finalSub{font-size:13px;color:var(--ink3);line-height:1.65;margin-bottom:20px;}
+.finalPct{font-size:72px;font-weight:900;letter-spacing:-3px;line-height:1;margin:12px 0 4px;}
+.finalPctLabel{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--ink3);margin-bottom:20px;}
+.finalGrid{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px;}
+.fg{background:var(--card2);border-radius:12px;padding:12px 20px;text-align:center;border:1px solid var(--border);}
+.fgn{font-size:24px;font-weight:700;}
+.fgl{font-size:10px;color:var(--ink3);margin-top:2px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;}
+.finalNote{font-size:12px;color:var(--ink3);line-height:1.7;padding:10px 14px;background:var(--card2);border-radius:8px;}
+
+.doneW{text-align:center;padding:24px 16px 16px;}
+.doneI{font-size:40px;margin-bottom:12px;animation:pop .4s ease;}
+.doneH{font-size:18px;font-weight:800;}
+.doneSub{font-size:12px;color:var(--ink3);margin-top:6px;}
+.doneStats{display:flex;gap:8px;margin-top:14px;justify-content:center;flex-wrap:wrap;}
+.ds{background:var(--card);border-radius:10px;padding:10px 14px;box-shadow:var(--sh);text-align:center;}
+.dsn{font-size:19px;font-weight:700;}
+.dsl{font-size:10px;color:var(--ink3);margin-top:2px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;}
+
+.ghost{position:fixed;pointer-events:none;z-index:9999;font-size:12px;font-weight:700;padding:7px 13px;border-radius:30px;background:#12151a;color:#fff;transform:translate(-50%,-50%);white-space:nowrap;opacity:.9;}
+</style>
+</head>
+<body>
+
+<div id="cover">
+  <div class="cv-school">Gesamtschule · Fach Chemie</div>
+  <div class="cv-title">Schriftliche Überprüfung<br>Erdöl & Erdgas</div>
+  <div class="cv-sub">Klasse 10 · Schuljahr 2024/25</div>
+  <div class="cv-meta">
+    <div class="cv-row"><span class="cv-label">Aufgaben</span><span class="cv-val">45 Fragen</span></div>
+    <div class="cv-row"><span class="cv-label">Themen</span><span class="cv-val">4 Bereiche</span></div>
+    <div class="cv-row"><span class="cv-label">Hinweis</span><span class="cv-val">Einmaliger Versuch</span></div>
+  </div>
+  <div class="cv-rules">Lies jede Frage sorgfältig. Bei Mehrfachauswahl können mehrere Antworten richtig sein. Beim Lückentext: Wort antippen, dann Lücke antippen. Der Test kann nur einmal durchgeführt werden.</div>
+  <button class="cv-btn" onclick="startTest()">Test starten →</button>
+</div>
+
+<div id="app">
+  <div class="topbar">
+    <div class="ti">🛢️</div>
+    <div><div class="tn">Erdöl & Erdgas – Test</div><div class="tc">Klasse 10 · Gesamtschule</div></div>
+    <div class="tr">
+      <span class="tp" id="pct">0%</span>
+      <svg width="32" height="32" class="rsvg" viewBox="0 0 32 32">
+        <circle class="rbg" cx="16" cy="16" r="13"/>
+        <circle class="rfg" id="rfg" cx="16" cy="16" r="13" stroke-dasharray="81.68" stroke-dashoffset="81.68"/>
+      </svg>
+    </div>
+  </div>
+  <div class="tw"><div class="tabs" id="tabs"></div></div>
+  <div class="srow">
+    <div class="sc sok"><div class="sn" id="sOk">0</div><div class="sl2">Richtig</div></div>
+    <div class="sc sno"><div class="sn" id="sNo">0</div><div class="sl2">Falsch</div></div>
+    <div class="sc stt"><div class="sn" id="sTt">0/0</div><div class="sl2">Gesamt</div></div>
+  </div>
+  <main id="main"></main>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// FRAGEDATEN – NUR aus den hochgeladenen Arbeitsblättern
+// Quellen: AB_Erdoel_mittel/schwer_PRO.docx, Erdgas_und_seine_Zusammensetzung.pdf,
+//          Erdo_l_.pdf, Erdo_l_Destillation_.pdf, Energie_fuer_heute_und_morgen.pdf
+// ══════════════════════════════════════════════════════════════
+const DATA = [
+
+// ──────────────────────────────────────────────────
+// THEMA 1 – Entstehung von Erdöl & Erdgas (12 Fragen)
+// ──────────────────────────────────────────────────
+{id:'ents', label:'Entstehung', ico:'🌊', qs:[
+
+  {t:'s', q:'Was ist Plankton?',
+   o:['Mineralien, die sich am Meeresboden ablagern',
+      'Winzige Kleinstlebewesen, die im Wasser schweben',
+      'Ein anderer Begriff für Kohlenstoffdioxid',
+      'Ein Produkt aus Plastik'],
+   c:[1],
+   e:'Plankton sind winzige Kleinstlebewesen, die im Wasser schweben. Vor etwa 500 Millionen Jahren war das Meer von Plankton bevölkert – aus ihren Überresten entstand später Erdöl und Erdgas.'},
+
+  {t:'s', q:'Wo lebte das Plankton, aus dem später Erdöl entstand?',
+   o:['In Süßwasserseen',
+      'In Wüsten',
+      'In den Ozeanen (Meeren)',
+      'In der Atmosphäre'],
+   c:[2],
+   e:'Plankton lebte in den Ozeanen. Als diese winzigen Organismen starben, sanken sie auf den Meeresboden. Aus ihren Überresten bildete sich über Millionen von Jahren Erdöl und Erdgas.'},
+
+  {t:'s', q:'Was entstand, nachdem das Plankton auf den Meeresboden sank und von Bakterien zersetzt wurde?',
+   o:['Reines Kohlenstoffdioxid',
+      'Faulschlamm aus Kohlenwasserstoff-Verbindungen',
+      'Steinkohle',
+      'Sauerstoff'],
+   c:[1],
+   e:'Bakterien zersetzten (verwesten) das abgestorbene Plankton. Dabei entstand Faulschlamm, der hauptsächlich aus Kohlenwasserstoff-Verbindungen besteht. Wichtig: Die Umgebung war sauerstoffarm, deshalb wurde der Kohlenstoff nicht zu CO₂ zersetzt.'},
+
+  {t:'s', q:'Warum ist es wichtig, dass bei der Entstehung von Erdöl kein Sauerstoff vorhanden war?',
+   o:['Weil Sauerstoff die Kohlenwasserstoffe zu CO₂ zersetzt hätte',
+      'Weil Sauerstoff die Bakterien abtötet',
+      'Weil Sauerstoff den Druck erhöht',
+      'Weil Sauerstoff Wasser erzeugt'],
+   c:[0],
+   e:'In einer sauerstoffreichen Umgebung würden die Kohlenwasserstoff-Verbindungen vollständig zu Kohlenstoffdioxid zersetzt. Die sauerstoffarme (anaerobe) Umgebung war entscheidend dafür, dass der Kohlenstoff erhalten blieb.'},
+
+  {t:'d', q:'Bringe die Entstehungsschritte von Erdöl/Erdgas in die richtige Reihenfolge:',
+   pairs:[{l:'Plankton stirbt und sinkt auf den Meeresboden',tgt:'Schritt 1'},
+          {l:'Bakterien zersetzen die Stoffe – Faulschlamm entsteht',tgt:'Schritt 2'},
+          {l:'Sedimente (Sand und Ton) bedecken den Faulschlamm',tgt:'Schritt 3'},
+          {l:'Unter Druck und Temperatur (~200°C) entsteht Erdöl',tgt:'Schritt 4'},
+          {l:'Erdgas sammelt sich unter gasundurchdringlichen Schichten',tgt:'Schritt 5'}],
+   cats:['Schritt 1','Schritt 2','Schritt 3','Schritt 4','Schritt 5'],
+   e:'Reihenfolge: Plankton sinkt → Bakterien zersetzen (Faulschlamm) → Sedimente bedecken → Druck + Temperatur → Erdöl entsteht → Erdgas steigt auf und sammelt sich. Die Entstehung dauerte Millionen von Jahren.'},
+
+  {t:'s', q:'Unter welchen Bedingungen bildete sich aus dem Faulschlamm Erdöl?',
+   o:['Unter niedrigem Druck und Kälte',
+      'Durch Sonnenlicht an der Oberfläche',
+      'Unter hohem Druck und erhöhter Temperatur (ca. 200°C)',
+      'Durch chemische Reaktion mit Sauerstoff'],
+   c:[2],
+   e:'Durch die immer höher werdenden Sedimentschichten entstand hoher Druck. Gleichzeitig wirkten Temperaturen von etwa 200°C. Unter diesen Bedingungen wurde der Faulschlamm zu Erdöl (einem flüssigen Gemisch aus Kohlenwasserstoffen) umgewandelt.'},
+
+  {t:'s', q:'Wie gelangte Erdgas aus der Tiefe in seine heutige Lagerstätte?',
+   o:['Es wurde von Menschen nach oben gepumpt',
+      'Es stieg durch poröses Gestein nach oben und sammelte sich unter gasundurchdringlichen Schichten',
+      'Es entstand direkt an der Erdoberfläche',
+      'Es wurde durch Vulkane an die Oberfläche gebracht'],
+   c:[1],
+   e:'Gasförmige Kohlenwasserstoffe entstehen in größeren Tiefen. Sie steigen wegen ihrer geringen Dichte durch poröses Gestein nach oben, bis sie auf eine gasundurchdringliche Schicht treffen. Dort sammelt sich das Erdgas in der Lagerstätte.'},
+
+  {t:'m', q:'Welche Aussagen zur Entstehung von Erdgas sind laut den Arbeitsblättern richtig?',
+   o:['Erdgas entstand vor Millionen von Jahren',
+      'Erdgas entstand aus Kleinstlebewesen (Plankton)',
+      'Erdgas entstand aus Steinkohle',
+      'Erdgas bildete sich durch Druck und Temperaturen von ca. 200°C',
+      'Erdgas entsteht täglich neu in der Natur'],
+   c:[0,1,3],
+   e:'Laut den Arbeitsblättern: Erdgas entstand vor Millionen von Jahren aus Plankton (Kleinstlebewesen) unter Druck und Temperaturen von ca. 200°C. Steinkohle ist ein anderer Rohstoff. Erdgas ist nicht erneuerbar.'},
+
+  {t:'s', q:'Was sind fossile Energieträger?',
+   o:['Energieträger, die täglich erneuert werden können',
+      'Energieträger wie Sonne und Wind',
+      'Energieträger wie Kohle, Erdöl und Erdgas, die vor Millionen Jahren aus Pflanzen und Tieren entstanden',
+      'Energieträger, die keine CO₂-Emissionen erzeugen'],
+   c:[2],
+   e:'Fossile Energieträger (Kohle, Erdöl, Erdgas) entstanden vor Millionen von Jahren aus Pflanzen und Tieren. Sie sind nicht erneuerbar – wenn sie verbraucht sind, sind sie weg. Beim Verbrennen entsteht CO₂, das den Treibhauseffekt verstärkt.'},
+
+  {t:'s', q:'Was ist ein wichtiger Unterschied zwischen fossilen und erneuerbaren Energieträgern?',
+   o:['Fossile Energieträger sind immer günstiger',
+      'Fossile Energieträger sind nicht erneuerbar, erneuerbare Energien sind unbegrenzt verfügbar',
+      'Erneuerbare Energien erzeugen mehr CO₂',
+      'Fossile Energieträger sind umweltfreundlicher'],
+   c:[1],
+   e:'Fossile Energieträger (Kohle, Öl, Gas) sind begrenzt und nicht erneuerbar. Erneuerbare Energiequellen (Sonne, Wind, Wasser, Biomasse, Geothermie) sind unbegrenzt verfügbar und schaden dem Klima weniger.'},
+
+  {t:'m', q:'Welche der folgenden sind Beispiele für erneuerbare Energieträger?',
+   o:['Sonne',
+      'Erdgas',
+      'Wind',
+      'Erdöl',
+      'Biomasse'],
+   c:[0,2,4],
+   e:'Erneuerbare Energieträger laut Arbeitsblatt: Sonne, Wind, Wasser, Biomasse, Geothermie. Erdgas und Erdöl sind fossile (nicht erneuerbare) Energieträger.'},
+
+  {t:'g', q:'Vervollständige den Text über die Entstehung von Erdöl:',
+   text:'Erdöl entstand vor Millionen von Jahren aus winzigen [L1], die im Meer lebten. Als sie starben, sanken sie auf den [L2]. Bakterien zersetzen sie – es entstand [L3]. Dieser wurde von Sand und [L4] abgedeckt. Unter hohem [L5] und erhöhter Temperatur bildete sich daraus Erdöl.',
+   gaps:{L1:'Kleinstlebewesen (Plankton)',L2:'Meeresboden',L3:'Faulschlamm',L4:'Ton',L5:'Druck'},
+   pool:['Kleinstlebewesen (Plankton)','Meeresboden','Faulschlamm','Ton','Druck','Sauerstoff','Stickstoff','Vulkan','Sand'],
+   e:'Entstehung: Plankton → sinkt auf Meeresboden → Bakterien zersetzen → Faulschlamm → bedeckt von Sand & Ton → Druck + Temperatur → Erdöl entsteht.'},
+]},
+
+// ──────────────────────────────────────────────────
+// THEMA 2 – Erdgas: Zusammensetzung & Eigenschaften (11 Fragen)
+// ──────────────────────────────────────────────────
+{id:'erdg', label:'Erdgas & Methan', ico:'💨', qs:[
+
+  {t:'m', q:'Welche der folgenden Stoffe sind Bestandteile von Erdgas?',
+   o:['Methan',
+      'Steinkohle',
+      'Kohlenwasserstoffe',
+      'Schwefelwasserstoff',
+      'Ethanol'],
+   c:[0,2,3],
+   e:'Laut Arbeitsblatt: Erdgas enthält Methan (Hauptbestandteil), weitere Kohlenwasserstoffe und Schwefelwasserstoff (als Verunreinigung). Außerdem Kohlenstoffdioxid und Helium. Steinkohle und Ethanol sind keine Erdgasbestandteile.'},
+
+  {t:'s', q:'Was ist der Hauptbestandteil von Erdgas?',
+   o:['Ethan',
+      'Propan',
+      'Methan',
+      'Butan'],
+   c:[2],
+   e:'Methan (CH₄) ist der Hauptbestandteil von Erdgas. Es ist der einfachste und leichteste Kohlenwasserstoff, mit nur einem Kohlenstoffatom und vier Wasserstoffatomen.'},
+
+  {t:'m', q:'Welche Eigenschaften hat Methan laut dem Arbeitsblatt?',
+   o:['Methan ist bei Raumtemperatur ein Gas',
+      'Methan riecht unangenehm faulig',
+      'Methan ist farblos',
+      'Methan ist brennbar',
+      'Methan hat eine höhere Dichte als Luft'],
+   c:[0,2,3],
+   e:'Methan: Gas bei Raumtemperatur, farblos, geruchlos (riecht NICHT faulig!), brennbar. Die Dichte ist nur etwa halb so groß wie die von Luft – Methan ist also leichter als Luft. In Alkohol und Ether ist Methan gut löslich.'},
+
+  {t:'s', q:'Wie ist die Dichte von Methan im Vergleich zu Luft?',
+   o:['Methan ist doppelt so schwer wie Luft',
+      'Methan hat genau die gleiche Dichte wie Luft',
+      'Methan hat etwa die halbe Dichte von Luft – es ist leichter',
+      'Methan ist viermal schwerer als Luft'],
+   c:[2],
+   e:'Laut Arbeitsblatt beträgt die Dichte von Methan etwa 1/2 (die Hälfte) der Luftdichte. Methan ist damit leichter als Luft. Deshalb sammelt es sich nicht in Kellern wie Propan oder Butan, sondern steigt nach oben.'},
+
+  {t:'s', q:'Wann ist ein Methan-Luft-Gemisch explosiv?',
+   o:['Immer, wenn Methan vorhanden ist',
+      'Bei einem Luftanteil von 4–17 %',
+      'Nur bei sehr hohen Temperaturen über 500°C',
+      'Niemals – Methan ist nicht explosiv'],
+   c:[1],
+   e:'Ein Methan-Luft-Gemisch ist explosiv, wenn der Luftanteil zwischen 4 und 17 % liegt. Außerhalb dieses Bereichs zündet das Gemisch nicht explosiv.'},
+
+  {t:'d', q:'Ordne die Alkane: Sind sie Bestandteile von Erdgas oder nicht?',
+   pairs:[{l:'Methan (1 C-Atom)',tgt:'Im Erdgas enthalten'},
+          {l:'Ethan (2 C-Atome)',tgt:'Im Erdgas enthalten'},
+          {l:'Propan (3 C-Atome)',tgt:'Im Erdgas enthalten'},
+          {l:'Heptan (7 C-Atome, Siedepunkt 98°C)',tgt:'Nicht im Erdgas'},
+          {l:'Octan (8 C-Atome)',tgt:'Nicht im Erdgas'}],
+   cats:['Im Erdgas enthalten','Nicht im Erdgas'],
+   e:'Im Erdgas: Methan, Ethan, Propan, Butan, Pentan – diese sind bei Raumtemperatur gasförmig (sehr flüchtig). Nicht im Erdgas: Heptan (Siedepunkt 98°C), Octan, Nonan, Decan, Undecan – diese sieden zu hoch.'},
+
+  {t:'s', q:'Warum sind manche Alkane im Erdgas enthalten und andere nicht?',
+   o:['Weil größere Moleküle eine höhere Dichte haben',
+      'Weil kürzere Ketten flüchtiger sind (niedrigerer Siedepunkt) und deshalb bei Raumtemperatur gasförmig bleiben',
+      'Weil kleinere Moleküle wasserlöslicher sind',
+      'Weil längere Ketten giftiger sind'],
+   c:[1],
+   e:'Mit zunehmender Kettenlänge steigt der Siedepunkt der Alkane. Kurze Ketten (Methan, Ethan, Propan, Butan, Pentan) sind sehr flüchtig und bei Raumtemperatur gasförmig → sie kommen im Erdgas vor. Längere Ketten sieden zu hoch.'},
+
+  {t:'s', q:'Wie wird Schwefelwasserstoff (H₂S) aus Erdgas entfernt?',
+   o:['Durch ein Molekularsieb',
+      'Durch Tieftemperaturtrennung',
+      'Mit Sauerstoff bei hoher Hitze (Claus-Verfahren)',
+      'Durch Destillation'],
+   c:[2],
+   e:'Schwefelwasserstoff wird mit Sauerstoff bei großer Hitze entfernt: 2 H₂S + O₂ → 2 H₂O + 2 S. Dieses Verfahren heißt Claus-Verfahren. Dabei findet eine Oxidation statt.'},
+
+  {t:'s', q:'Wie wird Wasser aus Erdgas entfernt?',
+   o:['Durch Destillation',
+      'Durch ein hochporöses Molekularsieb (Adsorption)',
+      'Durch eine organische Base',
+      'Durch Tieftemperaturtrennung'],
+   c:[1],
+   e:'Wasser wird durch ein hochporöses Molekularsieb aus dem Erdgas entfernt. Molekularsiebe sind Feststoffe mit sehr großer Oberfläche, die Wasser begierig aufsaugen (adsorbieren).'},
+
+  {t:'s', q:'Wie wird Kohlenstoffdioxid aus Erdgas entfernt?',
+   o:['Durch Verbrennung mit Sauerstoff',
+      'Durch ein Molekularsieb',
+      'Durch chemische Bindung mit einer organischen Base',
+      'Durch Destillation'],
+   c:[2],
+   e:'CO₂ ist ein saures Gas (bildet mit Wasser Kohlensäure). Deshalb wird es durch eine organische Base chemisch gebunden und so aus dem Erdgas entfernt.'},
+
+  {t:'g', q:'Vervollständige den Text über Erdgas:',
+   text:'Der Hauptbestandteil von Erdgas ist [L1]. Methan ist bei Raumtemperatur [L2] und [L3]. Seine Dichte beträgt etwa die [L4] der Luftdichte. Im Haushalt wird Erdgas gereinigt verwendet – Verunreinigungen wie [L5] und CO₂ werden vorher entfernt.',
+   gaps:{L1:'Methan',L2:'gasförmig',L3:'farblos',L4:'Hälfte',L5:'Schwefelwasserstoff'},
+   pool:['Methan','Ethan','gasförmig','flüssig','farblos','blau','Hälfte','doppelt','Schwefelwasserstoff','Sauerstoff','Stickstoff'],
+   e:'Erdgas: Hauptbestandteil Methan (CH₄). Methan ist gasförmig, farblos und geruchlos. Dichte ≈ ½ Luftdichte. Verunreinigungen wie H₂S und CO₂ müssen vor dem Haushaltsgebrauch entfernt werden.'},
+]},
+
+// ──────────────────────────────────────────────────
+// THEMA 3 – Erdöl: Destillation & Verwendung (11 Fragen)
+// ──────────────────────────────────────────────────
+{id:'dest', label:'Destillation & Nutzung', ico:'🏭', qs:[
+
+  {t:'s', q:'Erdöl und Erdgas bestehen aus welchen chemischen Verbindungen?',
+   o:['Salze und Oxide',
+      'Kohlenwasserstoffe',
+      'Säuren und Basen',
+      'Edelgase'],
+   c:[1],
+   e:'Erdöl und Erdgas bestehen aus Kohlenwasserstoffen – Verbindungen aus Kohlenstoff (C) und Wasserstoff (H). Erdgas enthält kurzkettige (gasförmige) Kohlenwasserstoffe, Erdöl enthält mittelkettige (flüssige) Kohlenwasserstoffe.'},
+
+  {t:'s', q:'Was ist fraktionierte Destillation?',
+   o:['Ein Verfahren zum Mischen von Kohlenwasserstoffen',
+      'Ein Verfahren zur Stofftrennung auf Basis unterschiedlicher Siedepunkte',
+      'Ein Verfahren zur Herstellung von Kohlenstoffdioxid',
+      'Ein Verfahren zur Reinigung von Wasser mit Filtern'],
+   c:[1],
+   e:'Fraktionierte Destillation: Trennung eines Stoffgemisches (z.B. Rohöl) auf Basis unterschiedlicher Siedepunkte. Die Stoffe werden erhitzt – die Komponente mit dem niedrigsten Siedepunkt verdampft zuerst und wird zuerst abgetrennt.'},
+
+  {t:'s', q:'Wo findet die Destillation von Erdöl statt?',
+   o:['In einem einfachen Kolben',
+      'In einer turm­artigen Destillationskolonne mit vielen Böden und Glocken',
+      'In einem offenen Behälter an der Luft',
+      'In einer Kühlanlage bei −200°C'],
+   c:[1],
+   e:'Die Destillation erfolgt in einer Destillationskolonne – einer turmartigen Anlage mit vielen Destillationsböden und Glocken. An diesen Glocken findet Verdampfung und Kondensation statt. Die langsame Destillation sorgt für einen hohen Trenneffekt.'},
+
+  {t:'d', q:'Ordne die Erdöl-Fraktionen: Oben oder unten in der Destillationskolonne?',
+   pairs:[{l:'Flüssiggas (niedrigster Siedepunkt)',tgt:'Ganz oben in der Kolonne'},
+          {l:'Benzin',tgt:'Oben in der Kolonne'},
+          {l:'Diesel',tgt:'Mitte der Kolonne'},
+          {l:'Schweröl',tgt:'Unten in der Kolonne'},
+          {l:'Bitumen (höchster Siedepunkt)',tgt:'Ganz unten / Sumpf'}],
+   cats:['Ganz oben in der Kolonne','Oben in der Kolonne','Mitte der Kolonne','Unten in der Kolonne','Ganz unten / Sumpf'],
+   e:'Je niedriger der Siedepunkt, desto weiter oben in der Kolonne wird die Fraktion abgenommen. Reihenfolge von oben: Flüssiggas → Benzin → Petroleum → Diesel → Schweröl → Bitumen (Sumpf). Größere Moleküle = höherer Siedepunkt = weiter unten.'},
+
+  {t:'d', q:'Ordne den Erdöl-Fraktionen ihre Verwendung zu:',
+   pairs:[{l:'Benzin',tgt:'Vergaserkraftstoff (Autos)'},
+          {l:'Kerosin',tgt:'Treibstoff für Flugzeuge'},
+          {l:'Wachs',tgt:'Herstellung von Kerzen'},
+          {l:'Bitumen',tgt:'Fertigen von Asphalt (Straßenbau)'}],
+   cats:['Vergaserkraftstoff (Autos)','Treibstoff für Flugzeuge','Herstellung von Kerzen','Fertigen von Asphalt (Straßenbau)'],
+   e:'Benzin → Autos (Vergasermotor). Kerosin → Flugzeuge. Wachs → Kerzen. Bitumen → Asphalt für Straßen. Die Fraktionen unterscheiden sich in ihrer Kettenlänge und damit in ihren Eigenschaften.'},
+
+  {t:'m', q:'Welche Stoffe bestehen laut Arbeitsblatt zum Teil aus Erdöl?',
+   o:['Kunststoffe (Plastik)',
+      'Lebensmittel (z.B. Obst)',
+      'Textilien (synthetische Kleidung)',
+      'Glasflaschen',
+      'Lacke und Farben'],
+   c:[0,2,4],
+   e:'Aus Erdöl werden u.a. hergestellt: Kunststoffe (Verpackungen), Textilien (Polyester, synthetische Fasern), Lacke und Farben, Medikamente, Kosmetika. Lebensmittel und Glasflaschen bestehen nicht direkt aus Erdöl.'},
+
+  {t:'s', q:'Was sind Kohlenwasserstoffe?',
+   o:['Verbindungen aus Kohlenstoff und Sauerstoff',
+      'Verbindungen aus Kohlenstoff und Wasserstoff',
+      'Verbindungen aus Wasserstoff und Sauerstoff',
+      'Verbindungen aus Kohlenstoff, Wasserstoff und Stickstoff'],
+   c:[1],
+   e:'Kohlenwasserstoffe bestehen ausschließlich aus Kohlenstoff (C) und Wasserstoff (H). Erdöl und Erdgas sind Gemische aus verschiedenen Kohlenwasserstoffen. Alkane (Methan, Ethan, Propan...) sind typische Kohlenwasserstoffe.'},
+
+  {t:'s', q:'Was ist der Unterschied zwischen Erdgas und Erdöl bezüglich der Kettenlänge der Kohlenwasserstoffe?',
+   o:['Erdgas hat längere Ketten als Erdöl',
+      'Beide haben gleich lange Ketten',
+      'Erdgas hat kurze Ketten (gasförmig), Erdöl hat mittellange Ketten (flüssig)',
+      'Erdöl hat kürzere Ketten als Erdgas'],
+   c:[2],
+   e:'Erdgas: kurzkettige Kohlenwasserstoffe (Methan, Ethan...) → gasförmig bei Raumtemperatur. Erdöl: mittelkettige Kohlenwasserstoffe → flüssig. Diese Eigenschaft bestimmt auch den Siedepunkt und damit die Verwendung.'},
+
+  {t:'s', q:'Wofür wird Methan (Erdgas) typischerweise im Haushalt verwendet?',
+   o:['Als Kraftstoff für Flugzeuge',
+      'Zum Kochen und Heizen (z.B. Campingkocher, Gasheizung)',
+      'Zur Herstellung von Asphalt',
+      'Als Vergaserkraftstoff in Autos'],
+   c:[1],
+   e:'Methan/Erdgas wird zum Kochen (Campingkocher, Gasherd) und Heizen verwendet. Es wird auch in Gaskraftwerken zur Stromerzeugung genutzt. Im Vergleich: Benzin und Diesel werden als Kraftstoffe für Verbrennungsmotoren genutzt.'},
+
+  {t:'s', q:'Welches Trennverfahren eignet sich für Zuckerwasser?',
+   o:['Filtration, weil Zucker sich nicht löst',
+      'Destillation, weil Zucker und Wasser unterschiedliche Siedepunkte haben',
+      'Zentrifugation',
+      'Magnetische Trennung'],
+   c:[1],
+   e:'Zucker löst sich vollständig in Wasser → homogenes Gemisch → Filtration ist nicht möglich. Die Destillation trennt Wasser und Zucker: Wasser verdampft, Zucker bleibt als Rückstand. Gleiches gilt für Kochsalz-Lösung.'},
+
+  {t:'g', q:'Vervollständige den Text über die fraktionierte Destillation:',
+   text:'Die fraktionierte Destillation trennt Stoffe aufgrund ihrer unterschiedlichen [L1]. Die Trennung erfolgt in der [L2]. Stoffe mit niedrigem Siedepunkt befinden sich [L3] in der Kolonne, Stoffe mit hohem Siedepunkt [L4]. An den Glocken findet [L5] statt.',
+   gaps:{L1:'Siedepunkte',L2:'Destillationskolonne',L3:'oben',L4:'unten',L5:'Verdampfung'},
+   pool:['Siedepunkte','Dichte','Destillationskolonne','Kühlkammer','oben','unten','Verdampfung','Kondensation','Oxidation'],
+   e:'Fraktionierte Destillation: Trennung nach Siedepunkten. In der Destillationskolonne: oben = niedrige Siedepunkte (flüchtige Stoffe), unten = hohe Siedepunkte (schwere Stoffe). An den Glocken: Verdampfung und Kondensation.'},
+]},
+
+// ──────────────────────────────────────────────────
+// THEMA 4 – Verbrennung, Umwelt & Plastik (11 Fragen)
+// ──────────────────────────────────────────────────
+{id:'umwt', label:'Verbrennung & Umwelt', ico:'🌍', qs:[
+
+  {t:'s', q:'Was ist ein großer Vorteil der Verbrennung von Erdöl und Erdgas laut Arbeitsblatt?',
+   o:['Sie erzeugen keinen CO₂-Ausstoß',
+      'Sie haben eine sehr hohe Energiedichte – kleine Mengen liefern viel Energie',
+      'Sie sind unbegrenzt verfügbar',
+      'Sie sind billiger als alle anderen Energiequellen'],
+   c:[1],
+   e:'Vorteil: Sehr hohe Energiedichte. Schon bei der Verbrennung relativ kleiner Mengen wird viel Energie freigesetzt. Diese kann in Wärme und dann in mechanische oder elektrische Energie umgewandelt werden.'},
+
+  {t:'s', q:'Welches Gas entsteht als problematisches Produkt bei der Verbrennung von Kohlenwasserstoffen?',
+   o:['Sauerstoff (O₂)',
+      'Stickstoff (N₂)',
+      'Kohlenstoffdioxid (CO₂)',
+      'Helium (He)'],
+   c:[2],
+   e:'Bei der vollständigen Verbrennung von Kohlenwasserstoffen entsteht Kohlenstoffdioxid (CO₂). Das ist ein Problem, weil CO₂ in der Atmosphäre als Treibhausgas wirkt und die Erderwärmung beschleunigt.'},
+
+  {t:'s', q:'Was bedeutet es, dass CO₂ ein Treibhausgas ist?',
+   o:['Es kühlt die Atmosphäre ab',
+      'Es wirkt in der Atmosphäre wärmend und verstärkt die Erderwärmung',
+      'Es ist giftig für Menschen',
+      'Es löst sauren Regen aus'],
+   c:[1],
+   e:'CO₂ als Treibhausgas: Es lässt Sonnenstrahlen zur Erde durch, hält aber die Wärmeabstrahlung der Erde zurück. Mehr CO₂ in der Atmosphäre → stärkerer Treibhauseffekt → Erderwärmung wird beschleunigt.'},
+
+  {t:'d', q:'Ordne: Vorteil oder Nachteil der Verbrennung von Erdöl/Erdgas?',
+   pairs:[{l:'Sehr hohe Energiedichte',tgt:'Vorteil'},
+          {l:'CO₂-Entstehung verstärkt den Treibhauseffekt',tgt:'Nachteil'},
+          {l:'Energie kann in Wärme umgewandelt werden',tgt:'Vorteil'},
+          {l:'Fossile Vorräte sind nicht erneuerbar',tgt:'Nachteil'},
+          {l:'Gut für Verbrennungsmotoren geeignet',tgt:'Vorteil'}],
+   cats:['Vorteil','Nachteil'],
+   e:'Vorteile: hohe Energiedichte, gut nutzbar (Wärme, Motoren). Nachteile: CO₂-Ausstoß → Treibhauseffekt → Erderwärmung; fossile Vorräte sind begrenzt und nicht erneuerbar.'},
+
+  {t:'m', q:'Warum sollte man laut Arbeitsblatt auf Plastik möglichst verzichten?',
+   o:['Kunststoffe werden aus Erdöl/Erdgas hergestellt – deren Förderung schadet der Umwelt',
+      'Plastik ist immer teurer als Glas',
+      'Viele Meerestiere sterben durch die Aufnahme von Mikroplastik',
+      'Kunststoffe sind sehr langlebig und bleiben Hunderte von Jahren in der Umwelt',
+      'Plastikflaschen sind schwerer als Glasflaschen'],
+   c:[0,2,3],
+   e:'Laut Arbeitsblatt: (A) Kunststoffe aus Erdöl/Erdgas – Förderung schädigt Umwelt (z.B. Fracking). (B) Meerestiere sterben durch Mikroplastik-Aufnahme. (C) Kunststoffe sind langlebig, zerfallen zu Mikroplastik. Aussage D (Kosten) stimmt laut AB nicht – Plastik ist günstiger als Glas.'},
+
+  {t:'s', q:'Was ist Mikroplastik?',
+   o:['Ein Kunststoff für medizinische Geräte',
+      'Winzige Plastikpartikel, die beim Zerfall von Kunststoffen entstehen und Umweltrisiken darstellen',
+      'Eine Art von Plankton',
+      'Ein Additiv in Lebensmitteln'],
+   c:[1],
+   e:'Mikroplastik entsteht, wenn Kunststoffe nicht vollständig zersetzt werden, sondern in immer kleinere Partikel zerfallen. Diese Partikel stellen weiterhin Umweltrisiken dar. Meerestiere nehmen Mikroplastik auf und können daran sterben.'},
+
+  {t:'s', q:'Welche Reaktionsgleichung beschreibt eine vollständige Verbrennung?',
+   o:['CₓHᵧ + O₂ → CO + H₂',
+      'CₓHᵧ + O₂ → H₂O + CO₂',
+      'CₓHᵧ → C + H₂',
+      'CₓHᵧ + H₂O → CO₂ + H₂'],
+   c:[1],
+   e:'Vollständige Verbrennung: CₓHᵧ + O₂ → H₂O + CO₂. Kohlenwasserstoff + Sauerstoff → Wasser + Kohlenstoffdioxid. Bei unvollständiger Verbrennung entsteht statt CO₂ giftiges CO (Kohlenmonoxid).'},
+
+  {t:'s', q:'Was passiert mit Kohlenwasserstoff-Resten, wenn Plankton in sauerstoffreicher Umgebung zersetzt worden wäre?',
+   o:['Sie wären als Erdöl erhalten geblieben',
+      'Sie wären vollständig zu Kohlenstoffdioxid zersetzt worden',
+      'Sie wären zu Steinkohle geworden',
+      'Sie wären gasförmig nach oben gestiegen'],
+   c:[1],
+   e:'In einer sauerstoffreichen Umgebung hätten Bakterien die organischen Reste vollständig zu CO₂ abgebaut – kein Erdöl wäre entstanden. Die sauerstoffarme Umgebung (anaerob) am Meeresboden war entscheidend für die Entstehung von Erdöl.'},
+
+  {t:'m', q:'Welche Aussagen zum Recycling von Plastik stimmen laut Arbeitsblatt?',
+   o:['Nur ein kleiner Teil des produzierten Plastiks wird recycelt',
+      'Die Recyclingkosten für Plastik sind oft sehr hoch',
+      'Alle Plastikprodukte können problemlos recycelt werden',
+      'Plastik zersetzt sich vollständig in der Natur',
+      'Ein großer Teil des Plastiks landet auf Mülldeponien oder in der Umwelt'],
+   c:[0,1,4],
+   e:'Laut Arbeitsblatt: Nur ein kleiner Teil wird recycelt. Recyclingkosten sind hoch. Ein Großteil landet auf Mülldeponien oder in der Natur. Plastik zersetzt sich NICHT vollständig – es zerfällt in Mikroplastik.'},
+
+  {t:'s', q:'Was ist der Unterschied zwischen Erdgas und Benzin bezüglich des Aggregatzustands bei Raumtemperatur?',
+   o:['Beide sind flüssig',
+      'Beide sind gasförmig',
+      'Erdgas ist gasförmig, Benzin ist flüssig',
+      'Erdgas ist flüssig, Benzin ist gasförmig'],
+   c:[2],
+   e:'Erdgas (Hauptbestandteil: Methan) ist bei Raumtemperatur gasförmig – wegen der kurzen Kohlenstoffketten. Benzin (aus Erdöl) ist flüssig – es enthält mittellange Kohlenstoffketten mit höherem Siedepunkt.'},
+
+  {t:'g', q:'Vervollständige den Text über Verbrennung und Umwelt:',
+   text:'Ein Vorteil der Verbrennung von Erdöl und Erdgas ist deren sehr hohe [L1]. Bereits kleine Mengen setzen viel [L2] frei. Ein großer Nachteil ist die Entstehung von [L3]. Es wirkt in der [L4] als [L5] und beschleunigt die vom Menschen verursachte [L6].',
+   gaps:{L1:'Energiedichte',L2:'Energie',L3:'Kohlenstoffdioxid (CO₂)',L4:'Atmosphäre',L5:'Treibhausgas',L6:'Erderwärmung'},
+   pool:['Energiedichte','Dichte','Energie','Wärme','Kohlenstoffdioxid (CO₂)','Sauerstoff','Atmosphäre','Erdoberfläche','Treibhausgas','Katalysator','Erderwärmung','Abkühlung'],
+   e:'Verbrennung von Erdöl/Gas: Vorteil = hohe Energiedichte (viel Energie aus wenig Stoff). Nachteil = CO₂ entsteht → wirkt als Treibhausgas in der Atmosphäre → Erderwärmung.'},
+]},
+
+];
+
+// ══════════════════════════════════════════════
+// GERÄTESPERRE
+// ══════════════════════════════════════════════
+const STORAGE_KEY = 'erdoel_erdgas_test_kl10_v1';
+function checkLock(){
+  const s = localStorage.getItem(STORAGE_KEY);
+  if(!s) return false;
+  try{ return JSON.parse(s); } catch(e){ return false; }
+}
+function saveLock(r){ localStorage.setItem(STORAGE_KEY, JSON.stringify(r)); }
+
+function showLocked(result){
+  document.getElementById('cover').classList.add('hide');
+  document.getElementById('app').style.display='none';
+  const pct=Math.round(result.ok/result.total*100);
+  const emoji=pct>=75?'🏆':pct>=50?'👍':'📚';
+  const msg=pct>=75?'Sehr gut!':pct>=50?'Gute Leistung!':'Weiter üben!';
+  const d=document.createElement('div');
+  d.style.cssText='min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;background:#12151a;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;';
+  d.innerHTML=`<div style="max-width:380px;width:100%;text-align:center;">
+    <div style="font-size:58px;margin-bottom:16px;">${emoji}</div>
+    <div style="font-size:11px;font-weight:700;letter-spacing:3px;color:#5a6278;margin-bottom:10px;text-transform:uppercase;">Gesamtschule · Chemie Klasse 10</div>
+    <div style="font-size:20px;font-weight:700;color:#fff;margin-bottom:6px;">Test abgeschlossen</div>
+    <div style="font-size:13px;color:#7a8499;line-height:1.7;margin-bottom:24px;">Dieser Test kann auf diesem Gerät nur einmal durchgeführt werden.</div>
+    <div style="font-size:72px;font-weight:900;color:#fff;letter-spacing:-3px;line-height:1;">${pct}%</div>
+    <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#5a6278;text-transform:uppercase;margin-bottom:24px;margin-top:4px;">Dein Ergebnis</div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px;">
+      <div style="background:#1a1f2e;border-radius:12px;padding:14px 20px;text-align:center;">
+        <div style="font-size:24px;font-weight:700;color:#1a7a4a;">${result.ok}</div>
+        <div style="font-size:10px;color:#5a6278;font-weight:700;margin-top:3px;letter-spacing:.5px;">RICHTIG</div>
+      </div>
+      <div style="background:#1a1f2e;border-radius:12px;padding:14px 20px;text-align:center;">
+        <div style="font-size:24px;font-weight:700;color:#b5202a;">${result.no}</div>
+        <div style="font-size:10px;color:#5a6278;font-weight:700;margin-top:3px;letter-spacing:.5px;">FALSCH</div>
+      </div>
+      <div style="background:#1a1f2e;border-radius:12px;padding:14px 20px;text-align:center;">
+        <div style="font-size:24px;font-weight:700;color:#c8d0e0;">${result.total}</div>
+        <div style="font-size:10px;color:#5a6278;font-weight:700;margin-top:3px;letter-spacing:.5px;">GESAMT</div>
+      </div>
+    </div>
+    <div style="font-size:16px;font-weight:700;color:#c8d0e0;">${msg}</div>
+  </div>`;
+  document.body.appendChild(d);
+}
+
+const existing=checkLock();
+if(existing){ setTimeout(()=>showLocked(existing),100); }
+
+function startTest(){
+  document.getElementById('cover').classList.add('hide');
+  document.getElementById('app').style.opacity='1';
+}
+
+// ══════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════
+const totalQ=DATA.reduce((s,t)=>s+t.qs.length,0);
+const ST={act:0,ans:{},ok:0,no:0,done:0,total:totalQ,shuffle:{}};
+let dragSrc=null,ghost=null;
+
+function upd(){
+  document.getElementById('sOk').textContent=ST.ok;
+  document.getElementById('sNo').textContent=ST.no;
+  document.getElementById('sTt').textContent=ST.done+'/'+ST.total;
+  const p=Math.round(ST.done/ST.total*100);
+  document.getElementById('pct').textContent=p+'%';
+  const circ=2*Math.PI*13;
+  document.getElementById('rfg').style.strokeDashoffset=circ-(circ*ST.done/ST.total);
+  if(ST.done===ST.total&&ST.total>0){
+    saveLock({ok:ST.ok,no:ST.no,total:ST.total,date:new Date().toISOString()});
+    setTimeout(showFinalScreen,600);
+  }
+}
+
+function showFinalScreen(){
+  const pct=Math.round(ST.ok/ST.total*100);
+  const emoji=pct>=75?'🏆':pct>=50?'👍':'📚';
+  const msg=pct>=75?'Sehr gut! Du hast den Stoff gut verstanden.':pct>=50?'Gute Leistung – noch etwas üben.':'Schau dir die Erklärungen nochmal an.';
+  const grade=pct>=87?'1':pct>=75?'2':pct>=62?'3':pct>=50?'4':pct>=37?'5':'6';
+  const m=document.getElementById('main');
+  const fin=document.createElement('div'); fin.className='finalW';
+  fin.innerHTML=`
+    <div class="finalEmoji">${emoji}</div>
+    <div class="finalTitle">Test abgeschlossen!</div>
+    <div class="finalSub">Du hast alle ${ST.total} Aufgaben bearbeitet.</div>
+    <div class="finalPct" style="color:${pct>=75?'var(--green)':pct>=50?'var(--gold)':'var(--red)'}">${pct}%</div>
+    <div class="finalPctLabel">Dein Ergebnis</div>
+    <div class="finalGrid">
+      <div class="fg"><div class="fgn" style="color:var(--green)">${ST.ok}</div><div class="fgl">Richtig</div></div>
+      <div class="fg"><div class="fgn" style="color:var(--red)">${ST.no}</div><div class="fgl">Falsch</div></div>
+      <div class="fg"><div class="fgn">${ST.total}</div><div class="fgl">Gesamt</div></div>
+      <div class="fg"><div class="fgn" style="color:var(--blue)">${grade}</div><div class="fgl">Note (ca.)</div></div>
+    </div>
+    <div class="finalNote">${msg}</div>`;
+  m.insertBefore(fin,m.firstChild);
+  fin.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function buildTabs(){
+  const el=document.getElementById('tabs'); el.innerHTML='';
+  DATA.forEach((t,i)=>{
+    const b=document.createElement('button');
+    b.className='tab'+(i===ST.act?' active':'');
+    b.textContent=t.ico+' '+t.label;
+    b.onclick=()=>{ST.act=i;buildTabs();render(i);};
+    el.appendChild(b);
+  });
+}
+
+function render(ti){
+  const tp=DATA[ti];
+  const m=document.getElementById('main'); m.innerHTML='';
+  const sec=document.createElement('div'); sec.className='stitle';
+  sec.textContent=tp.ico+'  '+tp.label; m.appendChild(sec);
+  let all=true;
+  tp.qs.forEach((q,qi)=>{
+    const k=ti+'-'+qi;
+    if(!ST.ans[k]) all=false;
+    m.appendChild(mkCard(q,k,qi+1,tp.qs.length));
+  });
+  if(all){
+    const cntOk=tp.qs.filter((_,qi)=>ST.ans[ti+'-'+qi]&&ST.ans[ti+'-'+qi].ok).length;
+    const d=document.createElement('div'); d.className='doneW';
+    d.innerHTML=`<div class="doneI">✓</div>
+      <div class="doneH">Thema abgeschlossen</div>
+      <div class="doneSub">Alle ${tp.qs.length} Aufgaben bearbeitet.</div>
+      <div class="doneStats">
+        <div class="ds"><div class="dsn" style="color:var(--green)">${cntOk}</div><div class="dsl">Richtig</div></div>
+        <div class="ds"><div class="dsn" style="color:var(--red)">${tp.qs.length-cntOk}</div><div class="dsl">Falsch</div></div>
+        <div class="ds"><div class="dsn">${Math.round(cntOk/tp.qs.length*100)}%</div><div class="dsl">Quote</div></div>
+      </div>`;
+    m.appendChild(d);
+  }
+  window.scrollTo(0,0);
+}
+
+function mkCard(q,k,num,tot){
+  const already=ST.ans[k];
+  const card=document.createElement('div'); card.className='card'; card.id='qc-'+k;
+  const ch=document.createElement('div'); ch.className='ch';
+  const meta=document.createElement('div'); meta.className='qmeta';
+  const qn=document.createElement('span'); qn.className='qnum';
+  qn.textContent='AUFGABE '+num+' / '+tot; meta.appendChild(qn);
+  const bmap={s:'bs',m:'bm',d:'bd',g:'bl'};
+  const blab={s:'Einzelauswahl',m:'Mehrfachauswahl',d:'Zuordnung',g:'Lückentext'};
+  const badge=document.createElement('span');
+  badge.className='qbadge '+(bmap[q.t]||'bs');
+  badge.textContent=blab[q.t]||'Aufgabe'; meta.appendChild(badge);
+  if(already){
+    const db=document.createElement('span');
+    db.className='dbadge '+(already.ok?'dok':'dno');
+    db.textContent=already.ok?'✓ Richtig':'✗ Falsch';
+    meta.appendChild(db);
+  }
+  ch.appendChild(meta);
+  const qt=document.createElement('div'); qt.className='qtext';
+  qt.innerHTML=q.q.replace(/\n/g,'<br>'); ch.appendChild(qt);
+  if(q.t==='m'){
+    const h=document.createElement('div'); h.className='qhint';
+    h.textContent='Hinweis: Es können mehrere Antworten richtig sein!'; ch.appendChild(h);
+  }
+  card.appendChild(ch);
+  const cb=document.createElement('div'); cb.className='cb';
+  if(q.t==='d') mkDrag(cb,q,k,already);
+  else if(q.t==='g') mkGap(cb,q,k,already);
+  else mkChoice(cb,q,k,already);
+  card.appendChild(cb);
+  return card;
+}
+
+function mkChoice(cb,q,k,already){
+  const opts=document.createElement('div'); opts.className='opts';
+  const sel=new Set();
+  if(!ST.shuffle[k]){
+    const idx=q.o.map((_,i)=>i);
+    for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]];}
+    ST.shuffle[k]=idx;
+  }
+  const si=ST.shuffle[k];
+  si.forEach((origIdx,displayPos)=>{
+    const btn=document.createElement('button'); btn.className='opt';
+    if(already){
+      btn.disabled=true;
+      if(q.c.includes(origIdx)) btn.classList.add('ok');
+      else if(already.sel&&already.sel.includes(origIdx)) btn.classList.add('no');
+    }
+    const oc=document.createElement('span'); oc.className='oc';
+    oc.textContent=String.fromCharCode(65+displayPos); btn.appendChild(oc);
+    const sp=document.createElement('span'); sp.textContent=q.o[origIdx]; btn.appendChild(sp);
+    if(!already){
+      btn.onclick=()=>{
+        if(q.t==='s'){opts.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));sel.clear();}
+        if(btn.classList.contains('sel')){btn.classList.remove('sel');sel.delete(origIdx);}
+        else{btn.classList.add('sel');sel.add(origIdx);}
+        ck.disabled=sel.size===0;
+      };
+    }
+    opts.appendChild(btn);
+  });
+  cb.appendChild(opts);
+  const ck=document.createElement('button'); ck.className='btnck';
+  ck.textContent='Antwort prüfen'; ck.disabled=true;
+  if(already) ck.style.display='none';
+  const nx=document.createElement('button'); nx.className='btnnx'; nx.textContent='Weiter →';
+  const exp=document.createElement('div'); exp.className='exp';
+  if(already){
+    exp.classList.add(already.ok?'ok':'no','show');
+    exp.innerHTML=`<div class="exph">${already.ok?'✓ Richtig':'✗ Falsch – Erklärung'}</div><div class="expb">${q.e}</div>`;
+  }
+  ck.onclick=()=>{
+    const sv=[...sel];
+    const ok=JSON.stringify(sv.slice().sort((a,b)=>a-b))===JSON.stringify([...q.c].sort((a,b)=>a-b));
+    ST.ans[k]={sel:sv,ok}; ok?ST.ok++:ST.no++; ST.done++; upd();
+    opts.querySelectorAll('.opt').forEach((btn,dp)=>{
+      const oi=si[dp]; btn.disabled=true; btn.classList.remove('sel');
+      if(q.c.includes(oi)) btn.classList.add('ok');
+      else if(sv.includes(oi)) btn.classList.add('no');
+    });
+    exp.classList.add(ok?'ok':'no','show');
+    exp.innerHTML=`<div class="exph">${ok?'✓ Richtig':'✗ Falsch – Erklärung'}</div><div class="expb">${q.e}</div>`;
+    ck.style.display='none'; nx.style.display='block'; setBadge(k,ok);
+  };
+  nx.onclick=()=>nxt(k);
+  cb.appendChild(ck); cb.appendChild(nx); cb.appendChild(exp);
+}
+
+function mkDrag(cb,q,k,already){
+  const tmap={};
+  const pl=document.createElement('div'); pl.className='dplbl';
+  pl.textContent='Begriffe antippen und in das richtige Feld ziehen:'; cb.appendChild(pl);
+  const pool=document.createElement('div'); pool.className='dpool'; cb.appendChild(pool);
+  if(!already) [...q.pairs].sort(()=>Math.random()-.5).forEach(p=>pool.appendChild(mkChip(p.l)));
+  dropZ(pool);
+  const rows=document.createElement('div'); rows.className='drows';
+  q.cats.forEach(cat=>{
+    const row=document.createElement('div'); row.className='drow';
+    const lbl=document.createElement('div'); lbl.className='drlbl'; lbl.textContent=cat; row.appendChild(lbl);
+    const tgt=document.createElement('div'); tgt.className='dtgt'; tgt.dataset.cat=cat;
+    tmap[cat]=tgt;
+    if(already){
+      q.pairs.filter(p=>p.tgt===cat).forEach(p=>{
+        const c=document.createElement('div'); c.className='dchip'; c.textContent=p.l;
+        c.style.cssText='border-color:var(--green);background:var(--green-l);color:var(--green);cursor:default;';
+        tgt.appendChild(c);
+      });
+      tgt.classList.add('tok');
+    } else { dropZ(tgt); }
+    row.appendChild(tgt); rows.appendChild(row);
+  });
+  cb.appendChild(rows);
+  const ck=document.createElement('button'); ck.className='btnck'; ck.textContent='Antwort prüfen';
+  if(already) ck.style.display='none';
+  const exp=document.createElement('div'); exp.className='exp';
+  if(already){
+    exp.classList.add('ok','show');
+    exp.innerHTML=`<div class="exph">Erklärung</div><div class="expb">${q.e}</div>`;
+  }
+  ck.onclick=()=>{
+    const cp={}; q.pairs.forEach(p=>cp[p.l]=p.tgt); let allOk=true;
+    Object.entries(tmap).forEach(([cat,tel])=>{
+      const chips=tel.querySelectorAll('.dchip');
+      chips.forEach(c=>{
+        const ok=cp[c.textContent]===cat; if(!ok) allOk=false;
+        c.style.cssText=`border-color:${ok?'var(--green)':'var(--red)'};background:${ok?'var(--green-l)':'var(--red-l)'};color:${ok?'var(--green)':'var(--red)'};cursor:default;`;
+      });
+      if(chips.length) tel.classList.add([...chips].every(c=>cp[c.textContent]===cat)?'tok':'tno');
+    });
+    const notPlaced=pool.querySelectorAll('.dchip');
+    if(notPlaced.length){allOk=false;notPlaced.forEach(c=>{c.style.cssText='border-color:var(--red);background:var(--red-l);color:var(--red);cursor:default;';});}
+    ST.ans[k]={ok:allOk}; allOk?ST.ok++:ST.no++; ST.done++; upd();
+    exp.classList.add(allOk?'ok':'no','show');
+    exp.innerHTML=`<div class="exph">${allOk?'✓ Richtig':'✗ Falsch – Erklärung'}</div><div class="expb">${q.e}</div>`;
+    ck.style.display='none';
+    const nx2=document.createElement('button'); nx2.className='btnnx'; nx2.textContent='Weiter →'; nx2.style.display='block';
+    nx2.onclick=()=>nxt(k); exp.after(nx2);
+    setBadge(k,allOk);
+    document.querySelectorAll('#qc-'+k+' .dchip').forEach(c=>{c.setAttribute('draggable','false');c.style.cursor='default';});
+  };
+  cb.appendChild(ck); cb.appendChild(exp);
+}
+
+function mkGap(cb,q,k,already){
+  const segs=[]; let txt=q.text;
+  const re=/\[L(\d+)\]/g; let last=0,m;
+  while((m=re.exec(txt))!==null){
+    if(m.index>last) segs.push({type:'text',val:txt.slice(last,m.index)});
+    segs.push({type:'gap',id:'L'+m[1]}); last=m.index+m[0].length;
+  }
+  if(last<txt.length) segs.push({type:'text',val:txt.slice(last)});
+  const filled={}; let selectedChip=null;
+  const wrap=document.createElement('div'); wrap.className='gap-wrap';
+  const gapEls={};
+  segs.forEach(seg=>{
+    if(seg.type==='text'){wrap.appendChild(document.createTextNode(seg.val));}
+    else{
+      const span=document.createElement('span'); span.className='gap'; span.dataset.id=seg.id;
+      gapEls[seg.id]=span;
+      if(already){span.textContent=q.gaps[seg.id];span.classList.add('locked','gok');}
+      else{
+        span.textContent='______';
+        span.onclick=()=>{
+          if(!selectedChip) return;
+          if(filled[seg.id]){
+            const old=document.querySelector(`.gap-chip[data-word="${CSS.escape(filled[seg.id])}"]`);
+            if(old) old.classList.remove('used');
+          }
+          filled[seg.id]=selectedChip.dataset.word;
+          span.textContent=selectedChip.dataset.word; span.classList.add('filled');
+          selectedChip.classList.add('used'); selectedChip.classList.remove('selected'); selectedChip=null;
+          ck.disabled=Object.keys(filled).length!==Object.keys(q.gaps).length;
+        };
+      }
+      wrap.appendChild(span);
+    }
+  });
+  cb.appendChild(wrap);
+  const poolEl=document.createElement('div'); poolEl.className='gap-pool';
+  [...q.pool].sort(()=>Math.random()-.5).forEach(word=>{
+    const chip=document.createElement('button'); chip.className='gap-chip'; chip.textContent=word; chip.dataset.word=word;
+    if(already){chip.disabled=true;chip.style.opacity='.4';}
+    else{
+      chip.onclick=()=>{
+        if(chip.classList.contains('used')) return;
+        if(selectedChip) selectedChip.classList.remove('selected');
+        if(selectedChip===chip){selectedChip=null;return;}
+        selectedChip=chip; chip.classList.add('selected');
+      };
+    }
+    poolEl.appendChild(chip);
+  });
+  cb.appendChild(poolEl);
+  const ck=document.createElement('button'); ck.className='btnck'; ck.textContent='Antwort prüfen'; ck.disabled=true;
+  if(already) ck.style.display='none';
+  const nx=document.createElement('button'); nx.className='btnnx'; nx.textContent='Weiter →';
+  const exp=document.createElement('div'); exp.className='exp';
+  if(already){
+    exp.classList.add('ok','show');
+    exp.innerHTML=`<div class="exph">Erklärung</div><div class="expb">${q.e}</div>`;
+  }
+  ck.onclick=()=>{
+    let allOk=true;
+    Object.entries(q.gaps).forEach(([id,correct])=>{
+      const span=gapEls[id]; const isOk=filled[id]===correct;
+      if(!isOk) allOk=false;
+      span.classList.remove('filled'); span.classList.add(isOk?'gok':'gno','locked');
+      if(!isOk) span.textContent=correct+' ✗';
+    });
+    poolEl.querySelectorAll('.gap-chip').forEach(c=>{c.disabled=true;c.classList.remove('selected');});
+    ST.ans[k]={ok:allOk}; allOk?ST.ok++:ST.no++; ST.done++; upd();
+    exp.classList.add(allOk?'ok':'no','show');
+    exp.innerHTML=`<div class="exph">${allOk?'✓ Richtig':'✗ Falsch – Erklärung'}</div><div class="expb">${q.e}</div>`;
+    ck.style.display='none'; nx.style.display='block'; setBadge(k,allOk);
+  };
+  nx.onclick=()=>nxt(k);
+  cb.appendChild(ck); cb.appendChild(nx); cb.appendChild(exp);
+}
+
+function mkChip(text){
+  const c=document.createElement('div'); c.className='dchip'; c.textContent=text; c.setAttribute('draggable','true');
+  c.addEventListener('dragstart',e=>{dragSrc=c;e.dataTransfer.effectAllowed='move';setTimeout(()=>c.classList.add('dragging'),0);});
+  c.addEventListener('dragend',()=>{c.classList.remove('dragging');dragSrc=null;});
+  c.addEventListener('touchstart',e=>{dragSrc=c;const t=e.touches[0];ghost=document.createElement('div');ghost.className='ghost';ghost.textContent=text;ghost.style.left=t.clientX+'px';ghost.style.top=t.clientY+'px';document.body.appendChild(ghost);},{passive:true});
+  c.addEventListener('touchmove',e=>{e.preventDefault();const t=e.touches[0];if(ghost){ghost.style.left=t.clientX+'px';ghost.style.top=t.clientY+'px';}document.querySelectorAll('.dtgt,.dpool').forEach(z=>z.classList.remove('ov'));const el=document.elementFromPoint(t.clientX,t.clientY);const zone=el&&(el.classList.contains('dtgt')||el.classList.contains('dpool'))?el:el&&el.closest('.dtgt,.dpool');if(zone) zone.classList.add('ov');},{passive:false});
+  c.addEventListener('touchend',e=>{if(ghost){ghost.remove();ghost=null;}document.querySelectorAll('.dtgt,.dpool').forEach(z=>z.classList.remove('ov'));const t=e.changedTouches[0];const el=document.elementFromPoint(t.clientX,t.clientY);const zone=el&&(el.classList.contains('dtgt')||el.classList.contains('dpool'))?el:el&&el.closest('.dtgt,.dpool');if(zone&&dragSrc) zone.appendChild(dragSrc);dragSrc=null;},{passive:true});
+  return c;
+}
+
+function dropZ(z){
+  z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('ov');});
+  z.addEventListener('dragleave',()=>z.classList.remove('ov'));
+  z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('ov');if(dragSrc) z.appendChild(dragSrc);});
+}
+
+function nxt(k){
+  const all=document.querySelectorAll('[id^="qc-"]');
+  let found=false,next=null;
+  all.forEach(c=>{if(found&&!next&&!ST.ans[c.id.replace('qc-','')]){next=c;}if(c.id==='qc-'+k) found=true;});
+  if(next) next.scrollIntoView({behavior:'smooth',block:'start'});
+  else{const ti=parseInt(k.split('-')[0]);if(DATA[ti].qs.every((_,qi)=>ST.ans[ti+'-'+qi])) render(ti);}
+}
+
+function setBadge(k,ok){
+  const card=document.getElementById('qc-'+k); if(!card) return;
+  let db=card.querySelector('.dbadge');
+  if(!db){db=document.createElement('span');db.className='dbadge';card.querySelector('.qmeta').appendChild(db);}
+  db.className='dbadge '+(ok?'dok':'dno');
+  db.textContent=ok?'✓ Richtig':'✗ Falsch';
+}
+
+buildTabs(); render(0); upd();
+</script>
+</body>
+</html>
